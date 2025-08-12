@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My AI Assistant</title>
+</head>
+<body>
+  <h1>AI Assistant</h1>
+  <p>Tap the mic and speak, I'll reply with voice.</p>
+  <button id="start-btn">🎤 Start Talking</button>
+  <p id="output"></p>
+
+  <script>
+    const btn = document.getElementById('start-btn');
+    const output = document.getElementById('output');
+    const synth = window.speechSynthesis;
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+
+    btn.addEventListener('click', () => {
+      recognition.start();
+    });
+
+    recognition.onresult = (event) => {
+      const text = event.results[0][0].transcript;
+      output.textContent = "You said: " + text;
+      let reply = "Hello! You said " + text;
+      const utterThis = new SpeechSynthesisUtterance(reply);
+      synth.speak(utterThis);
+    };
+  </script>
+</body>
+</html>
